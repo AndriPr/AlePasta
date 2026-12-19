@@ -1,0 +1,30 @@
+{
+  "name": "alepasta-rekap-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplikasi Rekapan Penjualan, Upload Nota AI, Parser Order WA & Kasir PWA untuk ALEPASTA (@alepasta.co)",
+  "scripts": {
+    "dev": "node server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "verify": "node scripts/verify-api.js",
+    "verify:supabase": "node scripts/verify-supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "lucide-react": "^0.469.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}

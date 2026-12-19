@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ALEPASTA Logo">
+  <circle cx="128" cy="128" r="122" fill="#D31919" stroke="#1E1916" stroke-width="8"/>
+  <circle cx="128" cy="128" r="108" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="8 8"/>
+  <text x="128" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, Arial, sans-serif" font-size="48" font-weight="700" font-style="italic">Alepasta</text>
+  <text x="128" y="164" text-anchor="middle" fill="#FDE68A" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700">Your Daily Homemade Pasta</text>
+</svg>
