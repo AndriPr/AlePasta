@@ -216,13 +216,14 @@ export default function RecapDashboard({
 
       {/* Filters */}
       <div className="card" style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-          <div className="chip-wrap">
+        <div>
+          <span className="label">Periode</span>
+          <div className="chip-row">
             {[
               { id: 'hari', label: 'Hari Ini' },
               { id: '7hari', label: '7 Hari' },
               { id: 'bulan', label: 'Bulan Ini' },
-              { id: 'semua', label: 'Semua Waktu' },
+              { id: 'semua', label: 'Semua' },
             ].map((p) => (
               <button
                 key={p.id}
@@ -234,8 +235,11 @@ export default function RecapDashboard({
               </button>
             ))}
           </div>
+        </div>
 
-          <div className="chip-wrap">
+        <div>
+          <span className="label">Channel</span>
+          <div className="chip-row">
             {['semua', 'Booth', 'WhatsApp', 'GrabFood'].map((ch) => (
               <button
                 key={ch}
@@ -243,7 +247,7 @@ export default function RecapDashboard({
                 className={`chip ${channelFilter === ch ? 'active' : ''}`}
                 onClick={() => setChannelFilter(ch)}
               >
-                {ch === 'semua' ? 'Semua Channel' : ch}
+                {ch === 'semua' ? 'Semua' : ch}
               </button>
             ))}
           </div>

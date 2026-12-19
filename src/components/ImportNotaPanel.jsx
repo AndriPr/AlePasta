@@ -255,7 +255,7 @@ function DraftCard({
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.7fr 1fr', gap: 8 }}>
+            <div className="draft-item-fields">
               <div>
                 <label className="label">Level / Varian</label>
                 <input
@@ -291,7 +291,7 @@ function DraftCard({
       </div>
 
       {/* Discount, Platform Fee, Ref */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8 }}>
+      <div className="draft-meta-grid">
         <div>
           <label className="label">Kode / Ref Nota (Opsional)</label>
           <input

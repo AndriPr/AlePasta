@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
+  ArrowDown,
   CheckCircle2,
   Minus,
   Plus,
@@ -34,6 +35,12 @@ export default function KasirPos({
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const [receiptOrder, setReceiptOrder] = useState(null);
+  const cartRef = useRef(null);
+
+  const totalQty = useMemo(
+    () => cart.reduce((acc, it) => acc + it.qty, 0),
+    [cart]
+  );
 
   const categories = useMemo(() => {
     const set = new Set(menus.map((m) => m.category).filter(Boolean));
@@ -165,7 +172,7 @@ export default function KasirPos({
 
       <div className="pos-layout">
         {/* Left: Menu Picker */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
           <div style={{ position: 'relative' }}>
             <Search
               size={18}
@@ -208,7 +215,7 @@ export default function KasirPos({
                 onClick={() => handleMenuClick(menu)}
                 className="card"
                 style={{
-                  padding: 12,
+                  padding: '10px 11px',
                   textAlign: 'left',
                   display: 'flex',
                   flexDirection: 'column',
@@ -216,25 +223,26 @@ export default function KasirPos({
                   gap: 6,
                   opacity: menu.is_available ? 1 : 0.55,
                   background: '#fff',
+                  minWidth: 0,
                 }}
               >
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4, alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--muted)' }}>
+                    <span style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {menu.category}
                     </span>
                     {menu.is_best_seller && (
-                      <span className="badge badge-amber" style={{ fontSize: '0.62rem', padding: '1px 6px' }}>
+                      <span className="badge badge-amber" style={{ fontSize: '0.6rem', padding: '1px 5px', flexShrink: 0 }}>
                         Best
                       </span>
                     )}
                   </div>
-                  <div style={{ fontWeight: 800, fontSize: '0.92rem', marginTop: 2 }}>{menu.name}</div>
+                  <div style={{ fontWeight: 800, fontSize: '0.88rem', marginTop: 2, overflowWrap: 'anywhere' }}>{menu.name}</div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong style={{ color: 'var(--red)', fontSize: '0.94rem' }}>{formatRp(menu.price)}</strong>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+                  <strong style={{ color: 'var(--red)', fontSize: '0.88rem' }}>{formatRp(menu.price)}</strong>
                   {menu.variants?.length > 0 && (
-                    <span style={{ fontSize: '0.68rem', color: 'var(--muted)' }}>
+                    <span style={{ fontSize: '0.66rem', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
                       {menu.variants.length} opsi
                     </span>
                   )}
@@ -245,7 +253,7 @@ export default function KasirPos({
         </div>
 
         {/* Right: Cart & Payment */}
-        <form onSubmit={handleSubmitSale} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <form ref={cartRef} onSubmit={handleSubmitSale} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
               <ShoppingBag size={18} color="var(--red)" /> Keranjang Kasir
@@ -489,6 +497,21 @@ export default function KasirPos({
         onClose={() => setReceiptOrder(null)}
         onNotify={onNotify}
       />
+
+      {cart.length > 0 && (
+        <button
+          type="button"
+          className="floating-cart-bar no-print"
+          onClick={() => cartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        >
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: '0.88rem' }}>
+            <ShoppingBag size={17} /> {totalQty} item • {formatRp(total)}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.8rem', fontWeight: 700, background: 'rgba(255,255,255,0.2)', padding: '4px 10px', borderRadius: 999 }}>
+            Keranjang <ArrowDown size={14} />
+          </span>
+        </button>
+      )}
     </div>
   );
 }
